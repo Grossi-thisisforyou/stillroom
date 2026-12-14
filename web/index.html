@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Stillroom">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Stillroom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="drag"></div>
+  <header>
+    <div class="brand">Stillroom</div>
+    <div class="seed">
+      <label for="seed">seed</label>
+      <input id="seed" spellcheck="false" autocomplete="off">
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <canvas id="viz"></canvas>
+      <div class="piece">
+        <h1 id="title">—</h1>
+        <p id="meta"></p>
+        <ol id="form"></ol>
+      </div>
+      <div class="hint" id="hint"><span class="desk-only">Press <kbd>space</kbd> or ▶ to begin</span><span class="touch-only">Tap ▶ to begin</span></div>
+    </section>
+
+    <section class="console">
+      <div class="transport">
+        <button id="play" class="play" title="Play / pause (space)" aria-label="Play">
+          <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <div class="tbtns">
+          <button id="new" title="New piece (N)">New piece</button>
+          <button id="rec" title="Record to WAV (R)"><span class="dot"></span><span id="recLabel">Record</span></button>
+          <label class="toggle" title="Move on to a new piece when this one ends">
+            <input type="checkbox" id="endless" checked><span>Endless</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="group">
+        <h2>Character</h2>
+        <div class="seg" id="character">
+          <button data-v="frahm">Felt &amp; synth</button>
+          <button data-v="blend" class="on">Blend</button>
+          <button data-v="rani">Piano &amp; cello</button>
+        </div>
+        <h2>Mood</h2>
+        <div class="seg" id="mood">
+          <button data-v="any" class="on">Any</button>
+          <button data-v="melancholy">Melancholy</button>
+          <button data-v="tender">Tender</button>
+          <button data-v="bright">Bright</button>
+          <button data-v="warm">Warm</button>
+        </div>
+      </div>
+
+      <div class="group sliders">
+        <h2>Room</h2>
+        <label><span>Tempo <em id="tempoVal"></em></span><input type="range" id="tempo" min="46" max="100" step="1"></label>
+        <label><span>Density</span><input type="range" id="density" min="0.3" max="1.3" step="0.01" value="1"></label>
+        <label><span>Felt</span><input type="range" id="felt" min="0" max="1" step="0.01"></label>
+        <label><span>Space</span><input type="range" id="space" min="0" max="1" step="0.01"></label>
+        <label><span>Tape</span><input type="range" id="tape" min="0" max="1" step="0.01"></label>
+      </div>
+
+      <div class="group sliders">
+        <h2>Mix</h2>
+        <label><span><i class="sw piano"></i>Piano</span><input type="range" data-level="piano" min="0" max="1.2" step="0.01"></label>
+        <label><span><i class="sw arp"></i>Arpeggio</span><input type="range" data-level="arp" min="0" max="1.2" step="0.01"></label>
+        <label><span><i class="sw pad"></i>Pad</span><input type="range" data-level="pad" min="0" max="1.2" step="0.01"></label>
+        <label><span><i class="sw strings"></i>Strings</span><input type="range" data-level="strings" min="0" max="1.2" step="0.01"></label>
+        <label><span>Volume</span><input type="range" id="master" min="0" max="1.2" step="0.01"></label>
+      </div>
+    </section>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="composer.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

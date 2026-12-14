@@ -1,0 +1,12 @@
+{
+  "name": "Stillroom",
+  "short_name": "Stillroom",
+  "description": "Generative ambient piano, after Nils Frahm and Hania Rani.",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14110e",
+  "theme_color": "#14110e",
+  "start_url": "./index.html",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+            { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
